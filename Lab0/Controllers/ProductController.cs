@@ -3,12 +3,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Lab0.Controllers;
 
-public class ContactController(IContactService service) : Controller
+public class ProductController(IProductService service) : Controller
 {
     // GET
     public IActionResult Index()
     {
-        return View(service.GetContacts());
+        return View(service.GetProducts());
     }
 
     [HttpGet]   // wyświetlenie formularza dodania obiektu
@@ -18,22 +18,22 @@ public class ContactController(IContactService service) : Controller
     }
     
     [HttpPost] //odbior danych obiektu i zapisanie do bazy
-    public IActionResult Create(Contact model)
+    public IActionResult Create(Product model)
     {
         if (!ModelState.IsValid)
         {
             return View(model);
         }
-        service.AddContact(model);
+        service.AddProduct(model);
         return RedirectToAction("Index");   // przejdź do listy obiektów
     }
 
     public IActionResult Details(int id)
     {
-        var contact = service.GetContactById(id);
-        if (contact is not null)
+        var product = service.GetProductById(id);
+        if (product is not null)
         {
-            return View(contact);
+            return View(product);
         }
         else
         {
@@ -43,10 +43,10 @@ public class ContactController(IContactService service) : Controller
     [HttpGet]
     public IActionResult Edit(int id)
     {
-        var contact = service.GetContactById(id);
-        if (contact is not null)
+        var product = service.GetProductById(id);
+        if (product is not null)
         {
-            return View(contact);
+            return View(product);
         }
         else
         {
@@ -55,24 +55,24 @@ public class ContactController(IContactService service) : Controller
     }
 
     [HttpPost]
-    public IActionResult Edit(Contact model)
+    public IActionResult Edit(Product model)
     {
         if (!ModelState.IsValid)
         {
             return View(model);
         }
         // aktualizacja obiektu
-        service.UpdateContact(model);
+        service.UpdateProduct(model);
         return RedirectToAction("Index"); 
     }
     
     [HttpGet]
     public IActionResult Delete(int id)
     {
-        var contact = service.GetContactById(id);
-        if (contact is not null)
+        var product = service.GetProductById(id);
+        if (product is not null)
         {
-            return View(contact);
+            return View(product);
         }
         else
         {
@@ -83,7 +83,7 @@ public class ContactController(IContactService service) : Controller
     [HttpPost]
     public IActionResult DeleteConfirm(int id)
     {
-        service.DeleteContactById(id);
+        service.DeleteProductById(id);
         return RedirectToAction("Index");
     }
     

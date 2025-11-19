@@ -1,0 +1,63 @@
+@model Product
+@using Lab0.Models
+
+@{
+    ViewBag.Title = "Edytuj produkt";
+    Layout = "_Layout";
+}
+
+<h2>Edytuj produkt</h2>
+
+<form asp-action="Edit" method="post">
+    
+    <input type="hidden" asp-for="Id"/>
+    <input type="hidden" asp-for="Created"/>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Name"></label>
+        <input class="form-control" asp-for="Name"/>
+        <span class="text-danger" asp-validation-for="Name"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Price"></label>
+        <input class="form-control" asp-for="Price"/>
+        <span class="text-danger" asp-validation-for="Price"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="Priority"></label>
+        <select asp-for="Priority" asp-items="@Html.GetEnumSelectList<Priority>()" class="form-control"></select>
+        <span class="text-danger" asp-validation-for="Priority"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="Producer"></label>
+        <input class="form-control" asp-for="Producer"/>
+        <span class="text-danger" asp-validation-for="Producer"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="ProductionDate"></label>
+        <input class="form-control" type="date" asp-for="ProductionDate"/>
+        <span class="text-danger" asp-validation-for="ProductionDate"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label" asp-for="Description"></label>
+        <textarea class="form-control" asp-for="Description"></textarea>
+        <span class="text-danger" asp-validation-for="Description"></span>
+    </div>
+
+    <div class="mb-3">
+        <button class="btn btn-primary" type="submit">Zapisz</button>
+        <a asp-action="Index" class="btn btn-secondary">Anuluj i wróć do listy</a>
+    </div>
+
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,20 @@
+@model Product
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Szczegóły produktu</h2>
+<h3>Nazwa produktu</h3>
+<h2>@Model.Name</h2>
+<h3>Cena</h3>
+<h2>@Model.Price</h2>
+<h3>Producent</h3>
+<h2>@Model.Producer</h2>
+<h3>Data Produkcji</h3>
+<h2>@Model.ProductionDate</h2>
+<h3>Pryorytet</h3>
+<h2>@Model.Priority.GetDisplayName()</h2>
+<h3>Opis</h3>
+<h2>@Model.Description</h2>

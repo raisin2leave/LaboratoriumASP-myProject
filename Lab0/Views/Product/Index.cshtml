@@ -1,19 +1,23 @@
-@model List<Contact>
+@model List<Product>
 
 @{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
 
-<h2>Kontakty</h2>
-<a class="btn btn-outline-primary" asp-controller="Contact" asp-action="Create">Dodaj kontakt</a>
+<h2>Produkty</h2>
+<a class="btn btn-outline-primary" asp-controller="Product" asp-action="Create">Dodaj produkt</a>
 <h3>Lista </h3>
 @if (Model.Count > 0)
 {
     <table class="table">
         <thead>
         <th>@Html.DisplayNameFor(model => model[0].Name)</th>
-        <th>@Html.DisplayNameFor(model => model[0].Email)</th>
+        <th>@Html.DisplayNameFor(model => model[0].Price)</th>
+        <th>@Html.DisplayNameFor(model => model[0].Producer)</th>
+        <th>@Html.DisplayNameFor(model => model[0].ProductionDate)</th>
+        <th>@Html.DisplayNameFor(model => model[0].Priority)</th>
+        <th>@Html.DisplayNameFor(model => model[0].Description)</th>
         <th>Akcje</th>
         </thead>
         <tbody>
@@ -22,7 +26,10 @@
             {
                 <tr>
                     <td>@obj.Name</td>
-                    <td>@obj.Email</td>
+                    <td>@obj.Price</td>
+                    <td>@obj.Producer</td>
+                    <td>@obj.ProductionDate.ToShortDateString()</td>
+                    <td>@obj.Priority.GetDisplayName()</td>
                     <td>
                         <a class="btn btn-info" asp-action="Details" asp-route-id="@obj.Id">Szczegóły</a>
                         <a class="btn btn-primary" asp-action="Edit" asp-route-id="@obj.Id">Edycja</a>
@@ -36,5 +43,5 @@
 }
 else
 {
-    <h3 class="text-danger">Brak kontaktów!</h3>
+    <h3 class="text-danger">Brak produktów!</h3>
 }
